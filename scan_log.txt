@@ -1,0 +1,38 @@
+[2026-07-01 02:59:08] FAILED | file: uploads\WhatsApp_Image_2026-06-29_at_6.55.59_PM.jpeg | reason: Low confidence score: 62/100
+[2026-07-01 02:59:30] FAILED | file: uploads\WhatsApp_Image_2026-06-29_at_6.55.59_PM.jpeg | reason: Low confidence score: 62/100
+[2026-07-01 02:59:44] FAILED | file: uploads\WhatsApp_Image_2026-06-29_at_6.55.59_PM_1.jpeg | reason: Low confidence score: 62/100
+[2026-07-01 02:59:49] FAILED | file: uploads\WhatsApp_Image_2026-06-29_at_6.55.59_PM_1.jpeg | reason: Low confidence score: 62/100
+[2026-07-01 03:00:03] FAILED | file: uploads\WhatsApp_Image_2026-06-29_at_6.55.59_PM_1.jpeg | reason: Low confidence score: 62/100
+[2026-07-01 03:00:09] SUCCESS | file: uploads\WhatsApp_Image_2026-06-29_at_7.34.24_PM.jpeg | confidence: 100/100
+[2026-07-01 03:02:58] SUCCESS | file: uploads\WhatsApp_Image_2026-06-29_at_6.55.59_PM.jpeg | confidence: 61/100
+[2026-07-01 03:11:08] SUCCESS | file: uploads\WhatsApp_Image_2026-06-29_at_6.55.59_PM.jpeg | confidence: 61/100
+[2026-07-01 03:11:55] SUCCESS | file: uploads\WhatsApp_Image_2026-06-29_at_6.55.59_PM_1.jpeg | confidence: 62/100
+[2026-07-01 03:17:23] SUCCESS | file: uploads\WhatsApp_Image_2026-06-29_at_6.55.59_PM_1.jpeg | confidence: 62/100
+[2026-07-01 03:22:21] SUCCESS | file: uploads\WhatsApp_Image_2026-06-29_at_6.55.59_PM_1.jpeg | confidence: 62/100
+[2026-07-01 03:24:34] SUCCESS | file: uploads\WhatsApp_Image_2026-07-01_at_3.21.27_AM.jpeg | confidence: 62/100
+[2026-07-01 03:33:37] SUCCESS | file: uploads\WhatsApp_Image_2026-07-01_at_3.21.27_AM.jpeg | confidence: 80/100
+[2026-07-01 03:36:31] SUCCESS | file: uploads\WhatsApp_Image_2026-07-01_at_3.21.27_AM.jpeg | confidence: 62/100
+[2026-07-01 03:36:53] SUCCESS | file: uploads\WhatsApp_Image_2026-06-29_at_6.55.59_PM.jpeg | confidence: 62/100
+[2026-07-01 03:37:12] SUCCESS | file: uploads\WhatsApp_Image_2026-06-29_at_6.55.59_PM_1.jpeg | confidence: 62/100
+[2026-07-01 03:37:34] SUCCESS | file: uploads\WhatsApp_Image_2026-06-29_at_7.34.24_PM.jpeg | confidence: 100/100
+[2026-07-01 03:40:55] SUCCESS | file: uploads\WhatsApp_Image_2026-07-01_at_3.21.27_AM.jpeg | confidence: 80/100
+[2026-07-01 03:41:14] SUCCESS | file: uploads\WhatsApp_Image_2026-06-29_at_6.55.59_PM_1.jpeg | confidence: 80/100
+[2026-07-01 03:41:55] SUCCESS | file: uploads\WhatsApp_Image_2026-06-29_at_7.34.24_PM.jpeg | confidence: 80/100
+[2026-07-01 03:43:05] SUCCESS | file: uploads\WhatsApp_Image_2026-06-29_at_6.55.59_PM.jpeg | confidence: 80/100
+[2026-07-01 03:43:19] SUCCESS | file: uploads\WhatsApp_Image_2026-07-01_at_3.21.27_AM.jpeg | confidence: 80/100
+[2026-07-01 03:43:50] SUCCESS | file: uploads\WhatsApp_Image_2026-06-29_at_7.23.54_PM.jpeg | confidence: 35/100
+[2026-07-01 03:45:14] SUCCESS | file: uploads\WhatsApp_Image_2026-07-01_at_3.44.57_AM.jpeg | confidence: 100/100
+[2026-07-01 03:49:33] SUCCESS | file: uploads\WhatsApp_Image_2026-06-29_at_6.55.59_PM.jpeg | confidence: 80/100
+[2026-07-01 03:49:53] SUCCESS | file: uploads\WhatsApp_Image_2026-06-29_at_6.55.59_PM_1.jpeg | confidence: 80/100
+[2026-07-01 03:50:34] SUCCESS | file: uploads\WhatsApp_Image_2026-06-29_at_7.34.24_PM.jpeg | confidence: 80/100
+[2026-07-01 03:53:35] SUCCESS | file: uploads\WhatsApp_Image_2026-06-29_at_6.55.59_PM_1.jpeg | confidence: 80/100
+[2026-07-01 03:53:58] SUCCESS | file: uploads\WhatsApp_Image_2026-07-01_at_3.44.57_AM.jpeg | confidence: 100/100
+[2026-07-01 04:10:20] SUCCESS | file: uploads\WhatsApp_Image_2026-07-01_at_3.44.57_AM.jpeg | confidence: 100/100
+[2026-07-01 04:10:45] SUCCESS | file: uploads\WhatsApp_Image_2026-07-01_at_3.21.27_AM.jpeg | confidence: 80/100
+[2026-07-01 04:11:15] FAILED | file: uploads\WhatsApp_Image_2026-06-29_at_6.55.59_PM_1.jpeg | reason: No MRZ zone detected
+[2026-07-01 04:11:38] FAILED | file: uploads\WhatsApp_Image_2026-06-29_at_6.55.59_PM.jpeg | reason: No MRZ zone detected
+[2026-07-01 04:11:53] SUCCESS | file: uploads\WhatsApp_Image_2026-06-29_at_7.34.24_PM.jpeg | confidence: 80/100
+[2026-07-01 04:16:38] SUCCESS | file: uploads\WhatsApp_Image_2026-06-29_at_7.34.24_PM.jpeg | confidence: 80/100
+[2026-07-01 04:16:47] SUCCESS | file: uploads\WhatsApp_Image_2026-07-01_at_3.44.57_AM.jpeg | confidence: 100/100
+[2026-07-01 04:16:57] SUCCESS | file: uploads\WhatsApp_Image_2026-06-29_at_6.55.59_PM_1.jpeg | confidence: 80/100
+[2026-07-01 04:17:05] SUCCESS | file: uploads\WhatsApp_Image_2026-06-29_at_6.55.59_PM.jpeg | confidence: 80/100

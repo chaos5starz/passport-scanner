@@ -6,20 +6,19 @@
   <title>Passport Scanner</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-6">
 
-  <div class="bg-white rounded-2xl shadow-lg p-8 w-full max-w-lg">
+  <div class="bg-white rounded-2xl shadow-lg p-8 w-full max-w-5xl">
     <h1 class="text-2xl font-bold text-gray-800 mb-2">🛂 Passport Scanner</h1>
-    <p class="text-gray-500 text-sm mb-6">Upload a passport image to extract information</p>
+    <p class="text-gray-500 text-sm mb-6">Upload a Syrian passport image — review and correct the extracted data.</p>
 
-    <!-- Upload Form -->
+    <!-- Upload Section -->
     <div id="upload-section">
       <label class="block w-full border-2 border-dashed border-gray-300 rounded-xl p-6 text-center cursor-pointer hover:border-blue-400 transition">
         <input type="file" id="passport-input" accept=".jpg,.jpeg,.png" class="hidden" />
         <p class="text-gray-400 text-sm" id="upload-label">Click to upload or drag & drop<br/>JPG or PNG only</p>
-        <img id="preview" class="mt-4 mx-auto rounded-lg max-h-48 hidden" />
+        <img id="preview-upload" class="mt-4 mx-auto rounded-lg max-h-48 hidden" />
       </label>
-
       <button onclick="submitScan()"
         class="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition">
         Scan Passport
@@ -27,19 +26,54 @@
     </div>
 
     <!-- Loading -->
-    <div id="loading" class="hidden text-center py-6">
+    <div id="loading" class="hidden text-center py-10">
       <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-600 mx-auto"></div>
       <p class="text-gray-500 mt-3 text-sm">Scanning passport...</p>
     </div>
 
-    <!-- Result -->
-    <div id="result-section" class="hidden mt-6">
-      <h2 class="text-lg font-semibold text-gray-700 mb-4">Extracted Data</h2>
-      <div class="space-y-3" id="result-fields"></div>
-      <button onclick="resetForm()"
-        class="mt-6 w-full border border-gray-300 text-gray-600 py-2 rounded-xl hover:bg-gray-50 transition">
-        Scan Another
-      </button>
+    <!-- Result Section -->
+    <div id="result-section" class="hidden">
+
+      <!-- Confidence Bar -->
+      <div class="mb-6">
+        <div class="flex justify-between items-center mb-1">
+          <span class="text-gray-500 text-sm">Scan Confidence</span>
+          <span class="text-sm font-semibold text-gray-700" id="confidence-label"></span>
+        </div>
+        <div class="w-full bg-gray-200 rounded-full h-3">
+          <div id="confidence-bar" class="h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Warnings -->
+      <div id="warnings-section" class="hidden mb-4 space-y-2"></div>
+
+      <!-- Side by Side Layout -->
+      <div class="flex flex-col md:flex-row gap-6">
+
+        <!-- Passport Image -->
+        <div class="md:w-1/2">
+          <p class="text-sm font-semibold text-gray-600 mb-2">Passport Image</p>
+          <img id="preview-result" class="w-full rounded-xl border border-gray-200 object-contain max-h-96" />
+          <p class="text-xs text-gray-400 mt-2 text-center">Use this to verify the extracted data →</p>
+        </div>
+
+        <!-- Editable Fields -->
+        <div class="md:w-1/2">
+          <p class="text-sm font-semibold text-gray-600 mb-2">Extracted Data <span class="text-gray-400 font-normal">(click any field to edit)</span></p>
+          <div class="space-y-3" id="result-fields"></div>
+        </div>
+
+      </div>
+
+      <!-- Scan Another -->
+      <div class="mt-6">
+        <button onclick="resetForm()"
+          class="w-full border border-gray-300 text-gray-600 py-3 rounded-xl hover:bg-gray-50 transition">
+          Scan Another Passport
+        </button>
+      </div>
+
     </div>
 
     <!-- Error -->
@@ -47,90 +81,124 @@
       <p class="text-red-600 text-sm" id="error-message"></p>
       <button onclick="resetForm()" class="mt-2 text-sm text-red-500 underline">Try again</button>
     </div>
+
   </div>
 
   <script>
-    const input = document.getElementById("passport-input");
-    const preview = document.getElementById("preview");
+    const input       = document.getElementById("passport-input");
     const uploadLabel = document.getElementById("upload-label");
+    let uploadedFile  = null;
+
+    const fields = [
+      { key: "first_name",      label: "First Name" },
+      { key: "last_name",       label: "Last Name" },
+      { key: "date_of_birth",   label: "Date of Birth" },
+      { key: "passport_number", label: "Passport Number" },
+      { key: "expiry_date",     label: "Expiry Date" },
+      { key: "nationality",     label: "Nationality" },
+      { key: "country",         label: "Issuing Country" },
+      { key: "sex",             label: "Sex" },
+    ];
 
     input.addEventListener("change", () => {
       const file = input.files[0];
       if (file) {
+        uploadedFile = file;
         uploadLabel.textContent = file.name;
-        preview.src = URL.createObjectURL(file);
-        preview.classList.remove("hidden");
+        document.getElementById("preview-upload").src = URL.createObjectURL(file);
+        document.getElementById("preview-upload").classList.remove("hidden");
       }
     });
 
     async function submitScan() {
-      const file = input.files[0];
-      if (!file) { alert("Please select a passport image first."); return; }
+      if (!uploadedFile) { alert("Please select a passport image first."); return; }
 
-      document.getElementById("upload-section").classList.add("hidden");
-      document.getElementById("loading").classList.remove("hidden");
-      document.getElementById("result-section").classList.add("hidden");
-      document.getElementById("error-section").classList.add("hidden");
+      show("loading");
+      hide("upload-section");
+      hide("result-section");
+      hide("error-section");
 
       const formData = new FormData();
-      formData.append("passport", file);
+      formData.append("passport", uploadedFile);
 
       try {
         const response = await fetch("/scan", { method: "POST", body: formData });
-        const data = await response.json();
+        const data     = await response.json();
 
-        document.getElementById("loading").classList.add("hidden");
+        hide("loading");
 
         if (data.error) {
           document.getElementById("error-message").textContent = data.error;
-          document.getElementById("error-section").classList.remove("hidden");
-          document.getElementById("upload-section").classList.remove("hidden");
+          show("error-section");
+          show("upload-section");
         } else {
           renderResult(data);
-          document.getElementById("result-section").classList.remove("hidden");
+          show("result-section");
         }
 
       } catch (err) {
-        document.getElementById("loading").classList.add("hidden");
+        hide("loading");
         document.getElementById("error-message").textContent = "Something went wrong. Please try again.";
-        document.getElementById("error-section").classList.remove("hidden");
-        document.getElementById("upload-section").classList.remove("hidden");
+        show("error-section");
+        show("upload-section");
       }
     }
 
     function renderResult(data) {
-      const labels = {
-        first_name:      "First Name",
-        last_name:       "Last Name",
-        date_of_birth:   "Date of Birth",
-        passport_number: "Passport Number",
-        expiry_date:     "Expiry Date",
-        nationality:     "Nationality",
-        country:         "Issuing Country",
-        sex:             "Sex",
-      };
+      document.getElementById("preview-result").src = URL.createObjectURL(uploadedFile);
 
+      // Confidence bar
+      const rawScore = data.confidence ? parseInt(data.confidence) : 0;
+      const barColor = rawScore >= 80 ? "bg-green-500" : rawScore >= 60 ? "bg-yellow-400" : "bg-red-500";
+      const barLabel = rawScore >= 80 ? "High" : rawScore >= 60 ? "Medium" : "Low";
+      document.getElementById("confidence-bar").className = `h-3 rounded-full transition-all duration-500 ${barColor}`;
+      document.getElementById("confidence-bar").style.width = `${rawScore}%`;
+      document.getElementById("confidence-label").textContent = `${rawScore}/100 — ${barLabel}`;
+
+      // Warnings
+      const warningsEl = document.getElementById("warnings-section");
+      if (data.warnings && data.warnings.length > 0) {
+        warningsEl.innerHTML = data.warnings.map(w => `
+          <div class="bg-yellow-50 border border-yellow-200 rounded-lg px-4 py-2">
+            <p class="text-yellow-700 text-sm">${w}</p>
+          </div>`).join("");
+        show("warnings-section");
+      } else {
+        hide("warnings-section");
+      }
+
+      // Editable fields
       const container = document.getElementById("result-fields");
       container.innerHTML = "";
 
-      for (const [key, label] of Object.entries(labels)) {
-        const value = data[key] || "Not detected";
+      fields.forEach(({ key, label }) => {
+        const value = data[key] || "";
         container.innerHTML += `
-          <div class="flex justify-between items-center bg-gray-50 rounded-lg px-4 py-3">
-            <span class="text-gray-500 text-sm">${label}</span>
-            <span class="text-gray-800 font-medium text-sm">${value}</span>
+          <div>
+            <label class="text-xs text-gray-400 mb-1 block">${label}</label>
+            <input
+              id="field-${key}"
+              type="text"
+              value="${value}"
+              placeholder="Not detected"
+              class="w-full bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-800 focus:outline-none focus:border-blue-400 focus:bg-white transition"
+            />
           </div>`;
-      }
+      });
     }
 
     function resetForm() {
-      input.value = "";
-      preview.classList.add("hidden");
+      input.value  = "";
+      uploadedFile = null;
       uploadLabel.textContent = "Click to upload or drag & drop\nJPG or PNG only";
-      document.getElementById("upload-section").classList.remove("hidden");
-      document.getElementById("result-section").classList.add("hidden");
-      document.getElementById("error-section").classList.add("hidden");
+      document.getElementById("preview-upload").classList.add("hidden");
+      hide("result-section");
+      hide("error-section");
+      show("upload-section");
     }
+
+    function show(id) { document.getElementById(id).classList.remove("hidden"); }
+    function hide(id) { document.getElementById(id).classList.add("hidden"); }
   </script>
 
 </body>
